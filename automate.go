@@ -68,7 +68,8 @@ func (s *AutomateSDK) GetEntryRequests(
 	}
 	return gen.GetAutomateEntryRequests(
 		ctx, s.client.GraphQL,
-		id, o.First, o.Last, o.After, o.Before, o.Filter, o.Order,
+		id, o.First, o.Last, o.After, o.Before,
+		filterToInput(o.Filter), o.Order,
 	)
 }
 

@@ -7,7 +7,11 @@ query ListTamperRuleCollections {
     rules {
       id
       name
-      condition
+      condition {
+        __typename
+        ... on HTTPQL { code }
+        ... on StreamQL { code }
+      }
       sources
       enable {
         rank
@@ -204,7 +208,11 @@ query GetTamperRule($id: ID!) {
   tamperRule(id: $id) {
     id
     name
-    condition
+    condition {
+      __typename
+      ... on HTTPQL { code }
+      ... on StreamQL { code }
+    }
     sources
     enable {
       rank

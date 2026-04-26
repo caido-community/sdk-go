@@ -57,7 +57,7 @@ query ListRequests(
   $last: Int
   $after: String
   $before: String
-  $filter: HTTPQL
+  $filter: HTTPQLInput
   $order: RequestResponseOrderInput
   $scopeId: ID
 ) {
@@ -110,7 +110,7 @@ query ListRequests(
 query ListRequestsByOffset(
   $limit: Int
   $offset: Int
-  $filter: HTTPQL
+  $filter: HTTPQLInput
   $order: RequestResponseOrderInput
   $scopeId: ID
 ) {

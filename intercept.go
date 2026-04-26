@@ -33,7 +33,7 @@ func (s *InterceptSDK) ListEntries(
 	return gen.ListInterceptEntries(
 		ctx, s.client.GraphQL,
 		o.First, o.Last, o.After, o.Before,
-		o.Filter, o.Order, o.ScopeID,
+		filterToInput(o.Filter), o.Order, o.ScopeID,
 	)
 }
 
@@ -102,7 +102,7 @@ func (s *InterceptSDK) DeleteEntries(
 	ctx context.Context, filter *string, scopeID *string,
 ) (*gen.DeleteInterceptEntriesResponse, error) {
 	return gen.DeleteInterceptEntries(
-		ctx, s.client.GraphQL, filter, scopeID,
+		ctx, s.client.GraphQL, filterToInput(filter), scopeID,
 	)
 }
 
