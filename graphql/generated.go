@@ -9,6 +9,7 @@ import (
 	"io"
 
 	"github.com/Khan/genqlient/graphql"
+	"github.com/caido-community/sdk-go/graphql/scalars"
 )
 
 type AIProviderAnthropicInput struct {
@@ -938,16 +939,16 @@ func (v *CreateFilterPresetCreateFilterPresetCreateFilterPresetPayloadFilterFilt
 }
 
 type CreateFilterPresetInput struct {
-	Alias  string `json:"alias"`
-	Clause string `json:"clause"`
-	Name   string `json:"name"`
+	Alias  string     `json:"alias"`
+	Clause QueryInput `json:"clause"`
+	Name   string     `json:"name"`
 }
 
 // GetAlias returns CreateFilterPresetInput.Alias, and is useful for accessing the field via an interface.
 func (v *CreateFilterPresetInput) GetAlias() string { return v.Alias }
 
 // GetClause returns CreateFilterPresetInput.Clause, and is useful for accessing the field via an interface.
-func (v *CreateFilterPresetInput) GetClause() string { return v.Clause }
+func (v *CreateFilterPresetInput) GetClause() QueryInput { return v.Clause }
 
 // GetName returns CreateFilterPresetInput.Name, and is useful for accessing the field via an interface.
 func (v *CreateFilterPresetInput) GetName() string { return v.Name }
@@ -2028,7 +2029,7 @@ func (v *CreateTamperRuleCreateTamperRuleCreateTamperRulePayloadRuleTamperRule) 
 
 type CreateTamperRuleInput struct {
 	CollectionId string             `json:"collectionId"`
-	Condition    *string            `json:"condition"`
+	Condition    *QueryInput        `json:"condition"`
 	Name         string             `json:"name"`
 	Section      TamperSectionInput `json:"section"`
 	Sources      []Source           `json:"sources"`
@@ -2038,7 +2039,7 @@ type CreateTamperRuleInput struct {
 func (v *CreateTamperRuleInput) GetCollectionId() string { return v.CollectionId }
 
 // GetCondition returns CreateTamperRuleInput.Condition, and is useful for accessing the field via an interface.
-func (v *CreateTamperRuleInput) GetCondition() *string { return v.Condition }
+func (v *CreateTamperRuleInput) GetCondition() *QueryInput { return v.Condition }
 
 // GetName returns CreateTamperRuleInput.Name, and is useful for accessing the field via an interface.
 func (v *CreateTamperRuleInput) GetName() string { return v.Name }
@@ -4152,10 +4153,10 @@ func (v *GetEnvironmentResponse) GetEnvironment() *GetEnvironmentEnvironment { r
 
 // GetFilterPresetFilterPreset includes the requested fields of the GraphQL type FilterPreset.
 type GetFilterPresetFilterPreset struct {
-	Id     string `json:"id"`
-	Name   string `json:"name"`
-	Alias  string `json:"alias"`
-	Clause string `json:"clause"`
+	Id     string                                 `json:"id"`
+	Name   string                                 `json:"name"`
+	Alias  string                                 `json:"alias"`
+	Clause GetFilterPresetFilterPresetClauseQuery `json:"-"`
 }
 
 // GetId returns GetFilterPresetFilterPreset.Id, and is useful for accessing the field via an interface.
@@ -4168,7 +4169,178 @@ func (v *GetFilterPresetFilterPreset) GetName() string { return v.Name }
 func (v *GetFilterPresetFilterPreset) GetAlias() string { return v.Alias }
 
 // GetClause returns GetFilterPresetFilterPreset.Clause, and is useful for accessing the field via an interface.
-func (v *GetFilterPresetFilterPreset) GetClause() string { return v.Clause }
+func (v *GetFilterPresetFilterPreset) GetClause() GetFilterPresetFilterPresetClauseQuery {
+	return v.Clause
+}
+
+func (v *GetFilterPresetFilterPreset) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetFilterPresetFilterPreset
+		Clause json.RawMessage `json:"clause"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetFilterPresetFilterPreset = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.Clause
+		src := firstPass.Clause
+		if len(src) != 0 && string(src) != "null" {
+			err = __unmarshalGetFilterPresetFilterPresetClauseQuery(
+				src, dst)
+			if err != nil {
+				return fmt.Errorf(
+					"unable to unmarshal GetFilterPresetFilterPreset.Clause: %w", err)
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalGetFilterPresetFilterPreset struct {
+	Id string `json:"id"`
+
+	Name string `json:"name"`
+
+	Alias string `json:"alias"`
+
+	Clause json.RawMessage `json:"clause"`
+}
+
+func (v *GetFilterPresetFilterPreset) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetFilterPresetFilterPreset) __premarshalJSON() (*__premarshalGetFilterPresetFilterPreset, error) {
+	var retval __premarshalGetFilterPresetFilterPreset
+
+	retval.Id = v.Id
+	retval.Name = v.Name
+	retval.Alias = v.Alias
+	{
+
+		dst := &retval.Clause
+		src := v.Clause
+		var err error
+		*dst, err = __marshalGetFilterPresetFilterPresetClauseQuery(
+			&src)
+		if err != nil {
+			return nil, fmt.Errorf(
+				"unable to marshal GetFilterPresetFilterPreset.Clause: %w", err)
+		}
+	}
+	return &retval, nil
+}
+
+// GetFilterPresetFilterPresetClauseHTTPQL includes the requested fields of the GraphQL type HTTPQL.
+type GetFilterPresetFilterPresetClauseHTTPQL struct {
+	Typename *string `json:"__typename"`
+	Code     string  `json:"code"`
+}
+
+// GetTypename returns GetFilterPresetFilterPresetClauseHTTPQL.Typename, and is useful for accessing the field via an interface.
+func (v *GetFilterPresetFilterPresetClauseHTTPQL) GetTypename() *string { return v.Typename }
+
+// GetCode returns GetFilterPresetFilterPresetClauseHTTPQL.Code, and is useful for accessing the field via an interface.
+func (v *GetFilterPresetFilterPresetClauseHTTPQL) GetCode() string { return v.Code }
+
+// GetFilterPresetFilterPresetClauseQuery includes the requested fields of the GraphQL interface Query.
+//
+// GetFilterPresetFilterPresetClauseQuery is implemented by the following types:
+// GetFilterPresetFilterPresetClauseHTTPQL
+// GetFilterPresetFilterPresetClauseStreamQL
+type GetFilterPresetFilterPresetClauseQuery interface {
+	implementsGraphQLInterfaceGetFilterPresetFilterPresetClauseQuery()
+	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
+	GetTypename() *string
+}
+
+func (v *GetFilterPresetFilterPresetClauseHTTPQL) implementsGraphQLInterfaceGetFilterPresetFilterPresetClauseQuery() {
+}
+func (v *GetFilterPresetFilterPresetClauseStreamQL) implementsGraphQLInterfaceGetFilterPresetFilterPresetClauseQuery() {
+}
+
+func __unmarshalGetFilterPresetFilterPresetClauseQuery(b []byte, v *GetFilterPresetFilterPresetClauseQuery) error {
+	if string(b) == "null" {
+		return nil
+	}
+
+	var tn struct {
+		TypeName string `json:"__typename"`
+	}
+	err := json.Unmarshal(b, &tn)
+	if err != nil {
+		return err
+	}
+
+	switch tn.TypeName {
+	case "HTTPQL":
+		*v = new(GetFilterPresetFilterPresetClauseHTTPQL)
+		return json.Unmarshal(b, *v)
+	case "StreamQL":
+		*v = new(GetFilterPresetFilterPresetClauseStreamQL)
+		return json.Unmarshal(b, *v)
+	case "":
+		return fmt.Errorf(
+			"response was missing Query.__typename")
+	default:
+		return fmt.Errorf(
+			`unexpected concrete type for GetFilterPresetFilterPresetClauseQuery: "%v"`, tn.TypeName)
+	}
+}
+
+func __marshalGetFilterPresetFilterPresetClauseQuery(v *GetFilterPresetFilterPresetClauseQuery) ([]byte, error) {
+
+	var typename string
+	switch v := (*v).(type) {
+	case *GetFilterPresetFilterPresetClauseHTTPQL:
+		typename = "HTTPQL"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetFilterPresetFilterPresetClauseHTTPQL
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetFilterPresetFilterPresetClauseStreamQL:
+		typename = "StreamQL"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetFilterPresetFilterPresetClauseStreamQL
+		}{typename, v}
+		return json.Marshal(result)
+	case nil:
+		return []byte("null"), nil
+	default:
+		return nil, fmt.Errorf(
+			`unexpected concrete type for GetFilterPresetFilterPresetClauseQuery: "%T"`, v)
+	}
+}
+
+// GetFilterPresetFilterPresetClauseStreamQL includes the requested fields of the GraphQL type StreamQL.
+type GetFilterPresetFilterPresetClauseStreamQL struct {
+	Typename *string `json:"__typename"`
+	Code     string  `json:"code"`
+}
+
+// GetTypename returns GetFilterPresetFilterPresetClauseStreamQL.Typename, and is useful for accessing the field via an interface.
+func (v *GetFilterPresetFilterPresetClauseStreamQL) GetTypename() *string { return v.Typename }
+
+// GetCode returns GetFilterPresetFilterPresetClauseStreamQL.Code, and is useful for accessing the field via an interface.
+func (v *GetFilterPresetFilterPresetClauseStreamQL) GetCode() string { return v.Code }
 
 // GetFilterPresetResponse is returned by GetFilterPreset on success.
 type GetFilterPresetResponse struct {
@@ -5359,12 +5531,12 @@ func (v *GetTamperRuleResponse) GetTamperRule() *GetTamperRuleTamperRule { retur
 
 // GetTamperRuleTamperRule includes the requested fields of the GraphQL type TamperRule.
 type GetTamperRuleTamperRule struct {
-	Id         string                            `json:"id"`
-	Name       string                            `json:"name"`
-	Condition  *string                           `json:"condition"`
-	Sources    []Source                          `json:"sources"`
-	Enable     *GetTamperRuleTamperRuleEnable    `json:"enable"`
-	Collection GetTamperRuleTamperRuleCollection `json:"collection"`
+	Id         string                                 `json:"id"`
+	Name       string                                 `json:"name"`
+	Condition  *GetTamperRuleTamperRuleConditionQuery `json:"-"`
+	Sources    []Source                               `json:"sources"`
+	Enable     *GetTamperRuleTamperRuleEnable         `json:"enable"`
+	Collection GetTamperRuleTamperRuleCollection      `json:"collection"`
 }
 
 // GetId returns GetTamperRuleTamperRule.Id, and is useful for accessing the field via an interface.
@@ -5374,7 +5546,9 @@ func (v *GetTamperRuleTamperRule) GetId() string { return v.Id }
 func (v *GetTamperRuleTamperRule) GetName() string { return v.Name }
 
 // GetCondition returns GetTamperRuleTamperRule.Condition, and is useful for accessing the field via an interface.
-func (v *GetTamperRuleTamperRule) GetCondition() *string { return v.Condition }
+func (v *GetTamperRuleTamperRule) GetCondition() *GetTamperRuleTamperRuleConditionQuery {
+	return v.Condition
+}
 
 // GetSources returns GetTamperRuleTamperRule.Sources, and is useful for accessing the field via an interface.
 func (v *GetTamperRuleTamperRule) GetSources() []Source { return v.Sources }
@@ -5385,6 +5559,87 @@ func (v *GetTamperRuleTamperRule) GetEnable() *GetTamperRuleTamperRuleEnable { r
 // GetCollection returns GetTamperRuleTamperRule.Collection, and is useful for accessing the field via an interface.
 func (v *GetTamperRuleTamperRule) GetCollection() GetTamperRuleTamperRuleCollection {
 	return v.Collection
+}
+
+func (v *GetTamperRuleTamperRule) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetTamperRuleTamperRule
+		Condition json.RawMessage `json:"condition"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetTamperRuleTamperRule = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.Condition
+		src := firstPass.Condition
+		if len(src) != 0 && string(src) != "null" {
+			*dst = new(GetTamperRuleTamperRuleConditionQuery)
+			err = __unmarshalGetTamperRuleTamperRuleConditionQuery(
+				src, *dst)
+			if err != nil {
+				return fmt.Errorf(
+					"unable to unmarshal GetTamperRuleTamperRule.Condition: %w", err)
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalGetTamperRuleTamperRule struct {
+	Id string `json:"id"`
+
+	Name string `json:"name"`
+
+	Condition json.RawMessage `json:"condition"`
+
+	Sources []Source `json:"sources"`
+
+	Enable *GetTamperRuleTamperRuleEnable `json:"enable"`
+
+	Collection GetTamperRuleTamperRuleCollection `json:"collection"`
+}
+
+func (v *GetTamperRuleTamperRule) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetTamperRuleTamperRule) __premarshalJSON() (*__premarshalGetTamperRuleTamperRule, error) {
+	var retval __premarshalGetTamperRuleTamperRule
+
+	retval.Id = v.Id
+	retval.Name = v.Name
+	{
+
+		dst := &retval.Condition
+		src := v.Condition
+		if src != nil {
+			var err error
+			*dst, err = __marshalGetTamperRuleTamperRuleConditionQuery(
+				src)
+			if err != nil {
+				return nil, fmt.Errorf(
+					"unable to marshal GetTamperRuleTamperRule.Condition: %w", err)
+			}
+		}
+	}
+	retval.Sources = v.Sources
+	retval.Enable = v.Enable
+	retval.Collection = v.Collection
+	return &retval, nil
 }
 
 // GetTamperRuleTamperRuleCollection includes the requested fields of the GraphQL type TamperRuleCollection.
@@ -5398,6 +5653,103 @@ func (v *GetTamperRuleTamperRuleCollection) GetId() string { return v.Id }
 
 // GetName returns GetTamperRuleTamperRuleCollection.Name, and is useful for accessing the field via an interface.
 func (v *GetTamperRuleTamperRuleCollection) GetName() string { return v.Name }
+
+// GetTamperRuleTamperRuleConditionHTTPQL includes the requested fields of the GraphQL type HTTPQL.
+type GetTamperRuleTamperRuleConditionHTTPQL struct {
+	Typename *string `json:"__typename"`
+	Code     string  `json:"code"`
+}
+
+// GetTypename returns GetTamperRuleTamperRuleConditionHTTPQL.Typename, and is useful for accessing the field via an interface.
+func (v *GetTamperRuleTamperRuleConditionHTTPQL) GetTypename() *string { return v.Typename }
+
+// GetCode returns GetTamperRuleTamperRuleConditionHTTPQL.Code, and is useful for accessing the field via an interface.
+func (v *GetTamperRuleTamperRuleConditionHTTPQL) GetCode() string { return v.Code }
+
+// GetTamperRuleTamperRuleConditionQuery includes the requested fields of the GraphQL interface Query.
+//
+// GetTamperRuleTamperRuleConditionQuery is implemented by the following types:
+// GetTamperRuleTamperRuleConditionHTTPQL
+// GetTamperRuleTamperRuleConditionStreamQL
+type GetTamperRuleTamperRuleConditionQuery interface {
+	implementsGraphQLInterfaceGetTamperRuleTamperRuleConditionQuery()
+	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
+	GetTypename() *string
+}
+
+func (v *GetTamperRuleTamperRuleConditionHTTPQL) implementsGraphQLInterfaceGetTamperRuleTamperRuleConditionQuery() {
+}
+func (v *GetTamperRuleTamperRuleConditionStreamQL) implementsGraphQLInterfaceGetTamperRuleTamperRuleConditionQuery() {
+}
+
+func __unmarshalGetTamperRuleTamperRuleConditionQuery(b []byte, v *GetTamperRuleTamperRuleConditionQuery) error {
+	if string(b) == "null" {
+		return nil
+	}
+
+	var tn struct {
+		TypeName string `json:"__typename"`
+	}
+	err := json.Unmarshal(b, &tn)
+	if err != nil {
+		return err
+	}
+
+	switch tn.TypeName {
+	case "HTTPQL":
+		*v = new(GetTamperRuleTamperRuleConditionHTTPQL)
+		return json.Unmarshal(b, *v)
+	case "StreamQL":
+		*v = new(GetTamperRuleTamperRuleConditionStreamQL)
+		return json.Unmarshal(b, *v)
+	case "":
+		return fmt.Errorf(
+			"response was missing Query.__typename")
+	default:
+		return fmt.Errorf(
+			`unexpected concrete type for GetTamperRuleTamperRuleConditionQuery: "%v"`, tn.TypeName)
+	}
+}
+
+func __marshalGetTamperRuleTamperRuleConditionQuery(v *GetTamperRuleTamperRuleConditionQuery) ([]byte, error) {
+
+	var typename string
+	switch v := (*v).(type) {
+	case *GetTamperRuleTamperRuleConditionHTTPQL:
+		typename = "HTTPQL"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTamperRuleTamperRuleConditionHTTPQL
+		}{typename, v}
+		return json.Marshal(result)
+	case *GetTamperRuleTamperRuleConditionStreamQL:
+		typename = "StreamQL"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*GetTamperRuleTamperRuleConditionStreamQL
+		}{typename, v}
+		return json.Marshal(result)
+	case nil:
+		return []byte("null"), nil
+	default:
+		return nil, fmt.Errorf(
+			`unexpected concrete type for GetTamperRuleTamperRuleConditionQuery: "%T"`, v)
+	}
+}
+
+// GetTamperRuleTamperRuleConditionStreamQL includes the requested fields of the GraphQL type StreamQL.
+type GetTamperRuleTamperRuleConditionStreamQL struct {
+	Typename *string `json:"__typename"`
+	Code     string  `json:"code"`
+}
+
+// GetTypename returns GetTamperRuleTamperRuleConditionStreamQL.Typename, and is useful for accessing the field via an interface.
+func (v *GetTamperRuleTamperRuleConditionStreamQL) GetTypename() *string { return v.Typename }
+
+// GetCode returns GetTamperRuleTamperRuleConditionStreamQL.Code, and is useful for accessing the field via an interface.
+func (v *GetTamperRuleTamperRuleConditionStreamQL) GetCode() string { return v.Code }
 
 // GetTamperRuleTamperRuleEnable includes the requested fields of the GraphQL type TamperRuleEnable.
 type GetTamperRuleTamperRuleEnable struct {
@@ -6262,26 +6614,26 @@ func (v *InterceptOptionsInput) GetScope() *InterceptScopeOptionsInput { return 
 func (v *InterceptOptionsInput) GetStreamWs() InterceptStreamWsOptionsInput { return v.StreamWs }
 
 type InterceptRequestOptionsInput struct {
-	Enabled bool    `json:"enabled"`
-	Filter  *string `json:"filter"`
+	Enabled bool        `json:"enabled"`
+	Filter  *QueryInput `json:"filter"`
 }
 
 // GetEnabled returns InterceptRequestOptionsInput.Enabled, and is useful for accessing the field via an interface.
 func (v *InterceptRequestOptionsInput) GetEnabled() bool { return v.Enabled }
 
 // GetFilter returns InterceptRequestOptionsInput.Filter, and is useful for accessing the field via an interface.
-func (v *InterceptRequestOptionsInput) GetFilter() *string { return v.Filter }
+func (v *InterceptRequestOptionsInput) GetFilter() *QueryInput { return v.Filter }
 
 type InterceptResponseOptionsInput struct {
-	Enabled bool    `json:"enabled"`
-	Filter  *string `json:"filter"`
+	Enabled bool        `json:"enabled"`
+	Filter  *QueryInput `json:"filter"`
 }
 
 // GetEnabled returns InterceptResponseOptionsInput.Enabled, and is useful for accessing the field via an interface.
 func (v *InterceptResponseOptionsInput) GetEnabled() bool { return v.Enabled }
 
 // GetFilter returns InterceptResponseOptionsInput.Filter, and is useful for accessing the field via an interface.
-func (v *InterceptResponseOptionsInput) GetFilter() *string { return v.Filter }
+func (v *InterceptResponseOptionsInput) GetFilter() *QueryInput { return v.Filter }
 
 type InterceptScopeOptionsInput struct {
 	ScopeId string `json:"scopeId"`
@@ -6487,10 +6839,10 @@ func (v *ListEnvironmentsResponse) GetEnvironments() []ListEnvironmentsEnvironme
 
 // ListFilterPresetsFilterPresetsFilterPreset includes the requested fields of the GraphQL type FilterPreset.
 type ListFilterPresetsFilterPresetsFilterPreset struct {
-	Id     string `json:"id"`
-	Name   string `json:"name"`
-	Alias  string `json:"alias"`
-	Clause string `json:"clause"`
+	Id     string                                                `json:"id"`
+	Name   string                                                `json:"name"`
+	Alias  string                                                `json:"alias"`
+	Clause ListFilterPresetsFilterPresetsFilterPresetClauseQuery `json:"-"`
 }
 
 // GetId returns ListFilterPresetsFilterPresetsFilterPreset.Id, and is useful for accessing the field via an interface.
@@ -6503,7 +6855,182 @@ func (v *ListFilterPresetsFilterPresetsFilterPreset) GetName() string { return v
 func (v *ListFilterPresetsFilterPresetsFilterPreset) GetAlias() string { return v.Alias }
 
 // GetClause returns ListFilterPresetsFilterPresetsFilterPreset.Clause, and is useful for accessing the field via an interface.
-func (v *ListFilterPresetsFilterPresetsFilterPreset) GetClause() string { return v.Clause }
+func (v *ListFilterPresetsFilterPresetsFilterPreset) GetClause() ListFilterPresetsFilterPresetsFilterPresetClauseQuery {
+	return v.Clause
+}
+
+func (v *ListFilterPresetsFilterPresetsFilterPreset) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*ListFilterPresetsFilterPresetsFilterPreset
+		Clause json.RawMessage `json:"clause"`
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.ListFilterPresetsFilterPresetsFilterPreset = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	{
+		dst := &v.Clause
+		src := firstPass.Clause
+		if len(src) != 0 && string(src) != "null" {
+			err = __unmarshalListFilterPresetsFilterPresetsFilterPresetClauseQuery(
+				src, dst)
+			if err != nil {
+				return fmt.Errorf(
+					"unable to unmarshal ListFilterPresetsFilterPresetsFilterPreset.Clause: %w", err)
+			}
+		}
+	}
+	return nil
+}
+
+type __premarshalListFilterPresetsFilterPresetsFilterPreset struct {
+	Id string `json:"id"`
+
+	Name string `json:"name"`
+
+	Alias string `json:"alias"`
+
+	Clause json.RawMessage `json:"clause"`
+}
+
+func (v *ListFilterPresetsFilterPresetsFilterPreset) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *ListFilterPresetsFilterPresetsFilterPreset) __premarshalJSON() (*__premarshalListFilterPresetsFilterPresetsFilterPreset, error) {
+	var retval __premarshalListFilterPresetsFilterPresetsFilterPreset
+
+	retval.Id = v.Id
+	retval.Name = v.Name
+	retval.Alias = v.Alias
+	{
+
+		dst := &retval.Clause
+		src := v.Clause
+		var err error
+		*dst, err = __marshalListFilterPresetsFilterPresetsFilterPresetClauseQuery(
+			&src)
+		if err != nil {
+			return nil, fmt.Errorf(
+				"unable to marshal ListFilterPresetsFilterPresetsFilterPreset.Clause: %w", err)
+		}
+	}
+	return &retval, nil
+}
+
+// ListFilterPresetsFilterPresetsFilterPresetClauseHTTPQL includes the requested fields of the GraphQL type HTTPQL.
+type ListFilterPresetsFilterPresetsFilterPresetClauseHTTPQL struct {
+	Typename *string `json:"__typename"`
+	Code     string  `json:"code"`
+}
+
+// GetTypename returns ListFilterPresetsFilterPresetsFilterPresetClauseHTTPQL.Typename, and is useful for accessing the field via an interface.
+func (v *ListFilterPresetsFilterPresetsFilterPresetClauseHTTPQL) GetTypename() *string {
+	return v.Typename
+}
+
+// GetCode returns ListFilterPresetsFilterPresetsFilterPresetClauseHTTPQL.Code, and is useful for accessing the field via an interface.
+func (v *ListFilterPresetsFilterPresetsFilterPresetClauseHTTPQL) GetCode() string { return v.Code }
+
+// ListFilterPresetsFilterPresetsFilterPresetClauseQuery includes the requested fields of the GraphQL interface Query.
+//
+// ListFilterPresetsFilterPresetsFilterPresetClauseQuery is implemented by the following types:
+// ListFilterPresetsFilterPresetsFilterPresetClauseHTTPQL
+// ListFilterPresetsFilterPresetsFilterPresetClauseStreamQL
+type ListFilterPresetsFilterPresetsFilterPresetClauseQuery interface {
+	implementsGraphQLInterfaceListFilterPresetsFilterPresetsFilterPresetClauseQuery()
+	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
+	GetTypename() *string
+}
+
+func (v *ListFilterPresetsFilterPresetsFilterPresetClauseHTTPQL) implementsGraphQLInterfaceListFilterPresetsFilterPresetsFilterPresetClauseQuery() {
+}
+func (v *ListFilterPresetsFilterPresetsFilterPresetClauseStreamQL) implementsGraphQLInterfaceListFilterPresetsFilterPresetsFilterPresetClauseQuery() {
+}
+
+func __unmarshalListFilterPresetsFilterPresetsFilterPresetClauseQuery(b []byte, v *ListFilterPresetsFilterPresetsFilterPresetClauseQuery) error {
+	if string(b) == "null" {
+		return nil
+	}
+
+	var tn struct {
+		TypeName string `json:"__typename"`
+	}
+	err := json.Unmarshal(b, &tn)
+	if err != nil {
+		return err
+	}
+
+	switch tn.TypeName {
+	case "HTTPQL":
+		*v = new(ListFilterPresetsFilterPresetsFilterPresetClauseHTTPQL)
+		return json.Unmarshal(b, *v)
+	case "StreamQL":
+		*v = new(ListFilterPresetsFilterPresetsFilterPresetClauseStreamQL)
+		return json.Unmarshal(b, *v)
+	case "":
+		return fmt.Errorf(
+			"response was missing Query.__typename")
+	default:
+		return fmt.Errorf(
+			`unexpected concrete type for ListFilterPresetsFilterPresetsFilterPresetClauseQuery: "%v"`, tn.TypeName)
+	}
+}
+
+func __marshalListFilterPresetsFilterPresetsFilterPresetClauseQuery(v *ListFilterPresetsFilterPresetsFilterPresetClauseQuery) ([]byte, error) {
+
+	var typename string
+	switch v := (*v).(type) {
+	case *ListFilterPresetsFilterPresetsFilterPresetClauseHTTPQL:
+		typename = "HTTPQL"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*ListFilterPresetsFilterPresetsFilterPresetClauseHTTPQL
+		}{typename, v}
+		return json.Marshal(result)
+	case *ListFilterPresetsFilterPresetsFilterPresetClauseStreamQL:
+		typename = "StreamQL"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*ListFilterPresetsFilterPresetsFilterPresetClauseStreamQL
+		}{typename, v}
+		return json.Marshal(result)
+	case nil:
+		return []byte("null"), nil
+	default:
+		return nil, fmt.Errorf(
+			`unexpected concrete type for ListFilterPresetsFilterPresetsFilterPresetClauseQuery: "%T"`, v)
+	}
+}
+
+// ListFilterPresetsFilterPresetsFilterPresetClauseStreamQL includes the requested fields of the GraphQL type StreamQL.
+type ListFilterPresetsFilterPresetsFilterPresetClauseStreamQL struct {
+	Typename *string `json:"__typename"`
+	Code     string  `json:"code"`
+}
+
+// GetTypename returns ListFilterPresetsFilterPresetsFilterPresetClauseStreamQL.Typename, and is useful for accessing the field via an interface.
+func (v *ListFilterPresetsFilterPresetsFilterPresetClauseStreamQL) GetTypename() *string {
+	return v.Typename
+}
+
+// GetCode returns ListFilterPresetsFilterPresetsFilterPresetClauseStreamQL.Code, and is useful for accessing the field via an interface.
+func (v *ListFilterPresetsFilterPresetsFilterPresetClauseStreamQL) GetCode() string { return v.Code }
 
 // ListFilterPresetsResponse is returned by ListFilterPresets on success.
 type ListFilterPresetsResponse struct {
@@ -8278,7 +8805,7 @@ func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollection) Get
 type ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRule struct {
 	Id        string                                                                                                `json:"id"`
 	Name      string                                                                                                `json:"name"`
-	Condition *string                                                                                               `json:"condition"`
+	Condition *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery      `json:"-"`
 	Sources   []Source                                                                                              `json:"sources"`
 	Enable    *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleEnable              `json:"enable"`
 	Section   ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleSectionTamperSection `json:"-"`
@@ -8295,7 +8822,7 @@ func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRules
 }
 
 // GetCondition returns ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRule.Condition, and is useful for accessing the field via an interface.
-func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRule) GetCondition() *string {
+func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRule) GetCondition() *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery {
 	return v.Condition
 }
 
@@ -8322,7 +8849,8 @@ func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRules
 
 	var firstPass struct {
 		*ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRule
-		Section json.RawMessage `json:"section"`
+		Condition json.RawMessage `json:"condition"`
+		Section   json.RawMessage `json:"section"`
 		graphql.NoUnmarshalJSON
 	}
 	firstPass.ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRule = v
@@ -8330,6 +8858,20 @@ func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRules
 	err := json.Unmarshal(b, &firstPass)
 	if err != nil {
 		return err
+	}
+
+	{
+		dst := &v.Condition
+		src := firstPass.Condition
+		if len(src) != 0 && string(src) != "null" {
+			*dst = new(ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery)
+			err = __unmarshalListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery(
+				src, *dst)
+			if err != nil {
+				return fmt.Errorf(
+					"unable to unmarshal ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRule.Condition: %w", err)
+			}
+		}
 	}
 
 	{
@@ -8352,7 +8894,7 @@ type __premarshalListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollect
 
 	Name string `json:"name"`
 
-	Condition *string `json:"condition"`
+	Condition json.RawMessage `json:"condition"`
 
 	Sources []Source `json:"sources"`
 
@@ -8374,7 +8916,20 @@ func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRules
 
 	retval.Id = v.Id
 	retval.Name = v.Name
-	retval.Condition = v.Condition
+	{
+
+		dst := &retval.Condition
+		src := v.Condition
+		if src != nil {
+			var err error
+			*dst, err = __marshalListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery(
+				src)
+			if err != nil {
+				return nil, fmt.Errorf(
+					"unable to marshal ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRule.Condition: %w", err)
+			}
+		}
+	}
 	retval.Sources = v.Sources
 	retval.Enable = v.Enable
 	{
@@ -8390,6 +8945,111 @@ func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRules
 		}
 	}
 	return &retval, nil
+}
+
+// ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionHTTPQL includes the requested fields of the GraphQL type HTTPQL.
+type ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionHTTPQL struct {
+	Typename *string `json:"__typename"`
+	Code     string  `json:"code"`
+}
+
+// GetTypename returns ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionHTTPQL.Typename, and is useful for accessing the field via an interface.
+func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionHTTPQL) GetTypename() *string {
+	return v.Typename
+}
+
+// GetCode returns ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionHTTPQL.Code, and is useful for accessing the field via an interface.
+func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionHTTPQL) GetCode() string {
+	return v.Code
+}
+
+// ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery includes the requested fields of the GraphQL interface Query.
+//
+// ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery is implemented by the following types:
+// ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionHTTPQL
+// ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionStreamQL
+type ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery interface {
+	implementsGraphQLInterfaceListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery()
+	// GetTypename returns the receiver's concrete GraphQL type-name (see interface doc for possible values).
+	GetTypename() *string
+}
+
+func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionHTTPQL) implementsGraphQLInterfaceListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery() {
+}
+func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionStreamQL) implementsGraphQLInterfaceListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery() {
+}
+
+func __unmarshalListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery(b []byte, v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery) error {
+	if string(b) == "null" {
+		return nil
+	}
+
+	var tn struct {
+		TypeName string `json:"__typename"`
+	}
+	err := json.Unmarshal(b, &tn)
+	if err != nil {
+		return err
+	}
+
+	switch tn.TypeName {
+	case "HTTPQL":
+		*v = new(ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionHTTPQL)
+		return json.Unmarshal(b, *v)
+	case "StreamQL":
+		*v = new(ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionStreamQL)
+		return json.Unmarshal(b, *v)
+	case "":
+		return fmt.Errorf(
+			"response was missing Query.__typename")
+	default:
+		return fmt.Errorf(
+			`unexpected concrete type for ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery: "%v"`, tn.TypeName)
+	}
+}
+
+func __marshalListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery(v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery) ([]byte, error) {
+
+	var typename string
+	switch v := (*v).(type) {
+	case *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionHTTPQL:
+		typename = "HTTPQL"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionHTTPQL
+		}{typename, v}
+		return json.Marshal(result)
+	case *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionStreamQL:
+		typename = "StreamQL"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionStreamQL
+		}{typename, v}
+		return json.Marshal(result)
+	case nil:
+		return []byte("null"), nil
+	default:
+		return nil, fmt.Errorf(
+			`unexpected concrete type for ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionQuery: "%T"`, v)
+	}
+}
+
+// ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionStreamQL includes the requested fields of the GraphQL type StreamQL.
+type ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionStreamQL struct {
+	Typename *string `json:"__typename"`
+	Code     string  `json:"code"`
+}
+
+// GetTypename returns ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionStreamQL.Typename, and is useful for accessing the field via an interface.
+func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionStreamQL) GetTypename() *string {
+	return v.Typename
+}
+
+// GetCode returns ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionStreamQL.Code, and is useful for accessing the field via an interface.
+func (v *ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleConditionStreamQL) GetCode() string {
+	return v.Code
 }
 
 // ListTamperRuleCollectionsTamperRuleCollectionsTamperRuleCollectionRulesTamperRuleEnable includes the requested fields of the GraphQL type TamperRuleEnable.
@@ -13887,6 +14547,18 @@ func (v *ListTasksTasksDataExportTask) GetTypename() *string { return v.Typename
 // GetId returns ListTasksTasksDataExportTask.Id, and is useful for accessing the field via an interface.
 func (v *ListTasksTasksDataExportTask) GetId() string { return v.Id }
 
+// ListTasksTasksDeleteStreamWsMessageTask includes the requested fields of the GraphQL type DeleteStreamWsMessageTask.
+type ListTasksTasksDeleteStreamWsMessageTask struct {
+	Typename *string `json:"__typename"`
+	Id       string  `json:"id"`
+}
+
+// GetTypename returns ListTasksTasksDeleteStreamWsMessageTask.Typename, and is useful for accessing the field via an interface.
+func (v *ListTasksTasksDeleteStreamWsMessageTask) GetTypename() *string { return v.Typename }
+
+// GetId returns ListTasksTasksDeleteStreamWsMessageTask.Id, and is useful for accessing the field via an interface.
+func (v *ListTasksTasksDeleteStreamWsMessageTask) GetId() string { return v.Id }
+
 // ListTasksTasksReplayTask includes the requested fields of the GraphQL type ReplayTask.
 type ListTasksTasksReplayTask struct {
 	Typename *string `json:"__typename"`
@@ -13903,6 +14575,7 @@ func (v *ListTasksTasksReplayTask) GetId() string { return v.Id }
 //
 // ListTasksTasksTask is implemented by the following types:
 // ListTasksTasksDataExportTask
+// ListTasksTasksDeleteStreamWsMessageTask
 // ListTasksTasksReplayTask
 // ListTasksTasksWorkflowTask
 type ListTasksTasksTask interface {
@@ -13913,9 +14586,10 @@ type ListTasksTasksTask interface {
 	GetId() string
 }
 
-func (v *ListTasksTasksDataExportTask) implementsGraphQLInterfaceListTasksTasksTask() {}
-func (v *ListTasksTasksReplayTask) implementsGraphQLInterfaceListTasksTasksTask()     {}
-func (v *ListTasksTasksWorkflowTask) implementsGraphQLInterfaceListTasksTasksTask()   {}
+func (v *ListTasksTasksDataExportTask) implementsGraphQLInterfaceListTasksTasksTask()            {}
+func (v *ListTasksTasksDeleteStreamWsMessageTask) implementsGraphQLInterfaceListTasksTasksTask() {}
+func (v *ListTasksTasksReplayTask) implementsGraphQLInterfaceListTasksTasksTask()                {}
+func (v *ListTasksTasksWorkflowTask) implementsGraphQLInterfaceListTasksTasksTask()              {}
 
 func __unmarshalListTasksTasksTask(b []byte, v *ListTasksTasksTask) error {
 	if string(b) == "null" {
@@ -13933,6 +14607,9 @@ func __unmarshalListTasksTasksTask(b []byte, v *ListTasksTasksTask) error {
 	switch tn.TypeName {
 	case "DataExportTask":
 		*v = new(ListTasksTasksDataExportTask)
+		return json.Unmarshal(b, *v)
+	case "DeleteStreamWsMessageTask":
+		*v = new(ListTasksTasksDeleteStreamWsMessageTask)
 		return json.Unmarshal(b, *v)
 	case "ReplayTask":
 		*v = new(ListTasksTasksReplayTask)
@@ -13959,6 +14636,14 @@ func __marshalListTasksTasksTask(v *ListTasksTasksTask) ([]byte, error) {
 		result := struct {
 			TypeName string `json:"__typename"`
 			*ListTasksTasksDataExportTask
+		}{typename, v}
+		return json.Marshal(result)
+	case *ListTasksTasksDeleteStreamWsMessageTask:
+		typename = "DeleteStreamWsMessageTask"
+
+		result := struct {
+			TypeName string `json:"__typename"`
+			*ListTasksTasksDeleteStreamWsMessageTask
 		}{typename, v}
 		return json.Marshal(result)
 	case *ListTasksTasksReplayTask:
@@ -14471,6 +15156,17 @@ var AllProjectStatus = []ProjectStatus{
 	ProjectStatusReady,
 	ProjectStatusRestoring,
 }
+
+type QueryInput struct {
+	HTTPQL   *scalars.HTTPQLInput `json:"HTTPQL"`
+	StreamQL *StreamQLInput       `json:"streamQL"`
+}
+
+// GetHTTPQL returns QueryInput.HTTPQL, and is useful for accessing the field via an interface.
+func (v *QueryInput) GetHTTPQL() *scalars.HTTPQLInput { return v.HTTPQL }
+
+// GetStreamQL returns QueryInput.StreamQL, and is useful for accessing the field via an interface.
+func (v *QueryInput) GetStreamQL() *StreamQLInput { return v.StreamQL }
 
 type RangeInput struct {
 	End   int `json:"end"`
@@ -17247,6 +17943,13 @@ func (v *StartReplayTaskStartReplayTaskStartReplayTaskPayloadTaskReplayTask) Get
 	return v.Id
 }
 
+type StreamQLInput struct {
+	Code string `json:"code"`
+}
+
+// GetCode returns StreamQLInput.Code, and is useful for accessing the field via an interface.
+func (v *StreamQLInput) GetCode() string { return v.Code }
+
 type TamperMatcherFullInput struct {
 	Full bool `json:"full"`
 }
@@ -18549,14 +19252,14 @@ func (v *ToggleWorkflowToggleWorkflowToggleWorkflowPayloadWorkflow) GetEnabled()
 }
 
 type UpdateTamperRuleInput struct {
-	Condition *string            `json:"condition"`
+	Condition *QueryInput        `json:"condition"`
 	Name      string             `json:"name"`
 	Section   TamperSectionInput `json:"section"`
 	Sources   []Source           `json:"sources"`
 }
 
 // GetCondition returns UpdateTamperRuleInput.Condition, and is useful for accessing the field via an interface.
-func (v *UpdateTamperRuleInput) GetCondition() *string { return v.Condition }
+func (v *UpdateTamperRuleInput) GetCondition() *QueryInput { return v.Condition }
 
 // GetName returns UpdateTamperRuleInput.Name, and is useful for accessing the field via an interface.
 func (v *UpdateTamperRuleInput) GetName() string { return v.Name }
@@ -18987,12 +19690,12 @@ func (v *__DeleteHostedFileInput) GetId() string { return v.Id }
 
 // __DeleteInterceptEntriesInput is used internally by genqlient
 type __DeleteInterceptEntriesInput struct {
-	Filter  *string `json:"filter"`
-	ScopeId *string `json:"scopeId"`
+	Filter  *scalars.HTTPQLInput `json:"filter"`
+	ScopeId *string              `json:"scopeId"`
 }
 
 // GetFilter returns __DeleteInterceptEntriesInput.Filter, and is useful for accessing the field via an interface.
-func (v *__DeleteInterceptEntriesInput) GetFilter() *string { return v.Filter }
+func (v *__DeleteInterceptEntriesInput) GetFilter() *scalars.HTTPQLInput { return v.Filter }
 
 // GetScopeId returns __DeleteInterceptEntriesInput.ScopeId, and is useful for accessing the field via an interface.
 func (v *__DeleteInterceptEntriesInput) GetScopeId() *string { return v.ScopeId }
@@ -19120,7 +19823,7 @@ type __GetAutomateEntryRequestsInput struct {
 	Last   *int                            `json:"last"`
 	After  *string                         `json:"after"`
 	Before *string                         `json:"before"`
-	Filter *string                         `json:"filter"`
+	Filter *scalars.HTTPQLInput            `json:"filter"`
 	Order  *AutomateEntryRequestOrderInput `json:"order"`
 }
 
@@ -19140,7 +19843,7 @@ func (v *__GetAutomateEntryRequestsInput) GetAfter() *string { return v.After }
 func (v *__GetAutomateEntryRequestsInput) GetBefore() *string { return v.Before }
 
 // GetFilter returns __GetAutomateEntryRequestsInput.Filter, and is useful for accessing the field via an interface.
-func (v *__GetAutomateEntryRequestsInput) GetFilter() *string { return v.Filter }
+func (v *__GetAutomateEntryRequestsInput) GetFilter() *scalars.HTTPQLInput { return v.Filter }
 
 // GetOrder returns __GetAutomateEntryRequestsInput.Order, and is useful for accessing the field via an interface.
 func (v *__GetAutomateEntryRequestsInput) GetOrder() *AutomateEntryRequestOrderInput { return v.Order }
@@ -19319,7 +20022,7 @@ type __ListInterceptEntriesInput struct {
 	Last    *int                      `json:"last"`
 	After   *string                   `json:"after"`
 	Before  *string                   `json:"before"`
-	Filter  *string                   `json:"filter"`
+	Filter  *scalars.HTTPQLInput      `json:"filter"`
 	Order   *InterceptEntryOrderInput `json:"order"`
 	ScopeId *string                   `json:"scopeId"`
 }
@@ -19337,7 +20040,7 @@ func (v *__ListInterceptEntriesInput) GetAfter() *string { return v.After }
 func (v *__ListInterceptEntriesInput) GetBefore() *string { return v.Before }
 
 // GetFilter returns __ListInterceptEntriesInput.Filter, and is useful for accessing the field via an interface.
-func (v *__ListInterceptEntriesInput) GetFilter() *string { return v.Filter }
+func (v *__ListInterceptEntriesInput) GetFilter() *scalars.HTTPQLInput { return v.Filter }
 
 // GetOrder returns __ListInterceptEntriesInput.Order, and is useful for accessing the field via an interface.
 func (v *__ListInterceptEntriesInput) GetOrder() *InterceptEntryOrderInput { return v.Order }
@@ -19389,7 +20092,7 @@ func (v *__ListReplaySessionsInput) GetBefore() *string { return v.Before }
 type __ListRequestsByOffsetInput struct {
 	Limit   *int                       `json:"limit"`
 	Offset  *int                       `json:"offset"`
-	Filter  *string                    `json:"filter"`
+	Filter  *scalars.HTTPQLInput       `json:"filter"`
 	Order   *RequestResponseOrderInput `json:"order"`
 	ScopeId *string                    `json:"scopeId"`
 }
@@ -19401,7 +20104,7 @@ func (v *__ListRequestsByOffsetInput) GetLimit() *int { return v.Limit }
 func (v *__ListRequestsByOffsetInput) GetOffset() *int { return v.Offset }
 
 // GetFilter returns __ListRequestsByOffsetInput.Filter, and is useful for accessing the field via an interface.
-func (v *__ListRequestsByOffsetInput) GetFilter() *string { return v.Filter }
+func (v *__ListRequestsByOffsetInput) GetFilter() *scalars.HTTPQLInput { return v.Filter }
 
 // GetOrder returns __ListRequestsByOffsetInput.Order, and is useful for accessing the field via an interface.
 func (v *__ListRequestsByOffsetInput) GetOrder() *RequestResponseOrderInput { return v.Order }
@@ -19415,7 +20118,7 @@ type __ListRequestsInput struct {
 	Last    *int                       `json:"last"`
 	After   *string                    `json:"after"`
 	Before  *string                    `json:"before"`
-	Filter  *string                    `json:"filter"`
+	Filter  *scalars.HTTPQLInput       `json:"filter"`
 	Order   *RequestResponseOrderInput `json:"order"`
 	ScopeId *string                    `json:"scopeId"`
 }
@@ -19433,7 +20136,7 @@ func (v *__ListRequestsInput) GetAfter() *string { return v.After }
 func (v *__ListRequestsInput) GetBefore() *string { return v.Before }
 
 // GetFilter returns __ListRequestsInput.Filter, and is useful for accessing the field via an interface.
-func (v *__ListRequestsInput) GetFilter() *string { return v.Filter }
+func (v *__ListRequestsInput) GetFilter() *scalars.HTTPQLInput { return v.Filter }
 
 // GetOrder returns __ListRequestsInput.Order, and is useful for accessing the field via an interface.
 func (v *__ListRequestsInput) GetOrder() *RequestResponseOrderInput { return v.Order }
@@ -20430,7 +21133,7 @@ func DeleteHostedFile(
 
 // The mutation executed by DeleteInterceptEntries.
 const DeleteInterceptEntries_Operation = `
-mutation DeleteInterceptEntries ($filter: HTTPQL, $scopeId: ID) {
+mutation DeleteInterceptEntries ($filter: HTTPQLInput, $scopeId: ID) {
 	deleteInterceptEntries(filter: $filter, scopeId: $scopeId) {
 		task {
 			id
@@ -20442,7 +21145,7 @@ mutation DeleteInterceptEntries ($filter: HTTPQL, $scopeId: ID) {
 func DeleteInterceptEntries(
 	ctx_ context.Context,
 	client_ graphql.Client,
-	filter *string,
+	filter *scalars.HTTPQLInput,
 	scopeId *string,
 ) (data_ *DeleteInterceptEntriesResponse, err_ error) {
 	req_ := &graphql.Request{
@@ -21001,7 +21704,7 @@ func GetAutomateEntry(
 
 // The query executed by GetAutomateEntryRequests.
 const GetAutomateEntryRequests_Operation = `
-query GetAutomateEntryRequests ($id: ID!, $first: Int, $last: Int, $after: String, $before: String, $filter: HTTPQL, $order: AutomateEntryRequestOrderInput) {
+query GetAutomateEntryRequests ($id: ID!, $first: Int, $last: Int, $after: String, $before: String, $filter: HTTPQLInput, $order: AutomateEntryRequestOrderInput) {
 	automateEntry(id: $id) {
 		id
 		name
@@ -21059,7 +21762,7 @@ func GetAutomateEntryRequests(
 	last *int,
 	after *string,
 	before *string,
-	filter *string,
+	filter *scalars.HTTPQLInput,
 	order *AutomateEntryRequestOrderInput,
 ) (data_ *GetAutomateEntryRequestsResponse, err_ error) {
 	req_ := &graphql.Request{
@@ -21261,7 +21964,15 @@ query GetFilterPreset ($id: ID!) {
 		id
 		name
 		alias
-		clause
+		clause {
+			__typename
+			... on HTTPQL {
+				code
+			}
+			... on StreamQL {
+				code
+			}
+		}
 	}
 }
 `
@@ -21857,7 +22568,15 @@ query GetTamperRule ($id: ID!) {
 	tamperRule(id: $id) {
 		id
 		name
-		condition
+		condition {
+			__typename
+			... on HTTPQL {
+				code
+			}
+			... on StreamQL {
+				code
+			}
+		}
 		sources
 		enable {
 			rank
@@ -22160,7 +22879,15 @@ query ListFilterPresets {
 		id
 		name
 		alias
-		clause
+		clause {
+			__typename
+			... on HTTPQL {
+				code
+			}
+			... on StreamQL {
+				code
+			}
+		}
 	}
 }
 `
@@ -22321,7 +23048,7 @@ func ListHostedFiles(
 
 // The query executed by ListInterceptEntries.
 const ListInterceptEntries_Operation = `
-query ListInterceptEntries ($first: Int, $last: Int, $after: String, $before: String, $filter: HTTPQL, $order: InterceptEntryOrderInput, $scopeId: ID) {
+query ListInterceptEntries ($first: Int, $last: Int, $after: String, $before: String, $filter: HTTPQLInput, $order: InterceptEntryOrderInput, $scopeId: ID) {
 	interceptEntries(first: $first, last: $last, after: $after, before: $before, filter: $filter, order: $order, scopeId: $scopeId) {
 		edges {
 			cursor
@@ -22366,7 +23093,7 @@ func ListInterceptEntries(
 	last *int,
 	after *string,
 	before *string,
-	filter *string,
+	filter *scalars.HTTPQLInput,
 	order *InterceptEntryOrderInput,
 	scopeId *string,
 ) (data_ *ListInterceptEntriesResponse, err_ error) {
@@ -22602,7 +23329,7 @@ func ListReplaySessions(
 
 // The query executed by ListRequests.
 const ListRequests_Operation = `
-query ListRequests ($first: Int, $last: Int, $after: String, $before: String, $filter: HTTPQL, $order: RequestResponseOrderInput, $scopeId: ID) {
+query ListRequests ($first: Int, $last: Int, $after: String, $before: String, $filter: HTTPQLInput, $order: RequestResponseOrderInput, $scopeId: ID) {
 	requests(first: $first, last: $last, after: $after, before: $before, filter: $filter, order: $order, scopeId: $scopeId) {
 		edges {
 			cursor
@@ -22649,7 +23376,7 @@ func ListRequests(
 	last *int,
 	after *string,
 	before *string,
-	filter *string,
+	filter *scalars.HTTPQLInput,
 	order *RequestResponseOrderInput,
 	scopeId *string,
 ) (data_ *ListRequestsResponse, err_ error) {
@@ -22681,7 +23408,7 @@ func ListRequests(
 
 // The query executed by ListRequestsByOffset.
 const ListRequestsByOffset_Operation = `
-query ListRequestsByOffset ($limit: Int, $offset: Int, $filter: HTTPQL, $order: RequestResponseOrderInput, $scopeId: ID) {
+query ListRequestsByOffset ($limit: Int, $offset: Int, $filter: HTTPQLInput, $order: RequestResponseOrderInput, $scopeId: ID) {
 	requestsByOffset(limit: $limit, offset: $offset, filter: $filter, order: $order, scopeId: $scopeId) {
 		edges {
 			cursor
@@ -22726,7 +23453,7 @@ func ListRequestsByOffset(
 	client_ graphql.Client,
 	limit *int,
 	offset *int,
-	filter *string,
+	filter *scalars.HTTPQLInput,
 	order *RequestResponseOrderInput,
 	scopeId *string,
 ) (data_ *ListRequestsByOffsetResponse, err_ error) {
@@ -22890,7 +23617,15 @@ query ListTamperRuleCollections {
 		rules {
 			id
 			name
-			condition
+			condition {
+				__typename
+				... on HTTPQL {
+					code
+				}
+				... on StreamQL {
+					code
+				}
+			}
 			sources
 			enable {
 				rank

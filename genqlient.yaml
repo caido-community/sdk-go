@@ -27,8 +27,8 @@ bindings:
     type: string
   Duration:
     type: int64
-  HTTPQL:
-    type: string
+  HTTPQLInput:
+    type: github.com/caido-community/sdk-go/graphql/scalars.HTTPQLInput
   Image:
     type: string
   Alias:

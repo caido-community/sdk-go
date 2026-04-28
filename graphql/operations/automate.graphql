@@ -39,7 +39,7 @@ query GetAutomateEntryRequests(
   $last: Int
   $after: String
   $before: String
-  $filter: HTTPQL
+  $filter: HTTPQLInput
   $order: AutomateEntryRequestOrderInput
 ) {
   automateEntry(id: $id) {

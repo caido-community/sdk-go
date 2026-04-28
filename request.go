@@ -4,6 +4,7 @@ import (
 	"context"
 
 	gen "github.com/caido-community/sdk-go/graphql"
+	"github.com/caido-community/sdk-go/graphql/scalars"
 )
 
 // RequestSDK provides operations on proxied HTTP requests.
@@ -33,7 +34,7 @@ func (s *RequestSDK) List(
 	return gen.ListRequests(
 		ctx, s.client.GraphQL,
 		o.First, o.Last, o.After, o.Before,
-		o.Filter, o.Order, o.ScopeID,
+		filterToInput(o.Filter), o.Order, o.ScopeID,
 	)
 }
 
@@ -47,8 +48,19 @@ func (s *RequestSDK) ListByOffset(
 	}
 	return gen.ListRequestsByOffset(
 		ctx, s.client.GraphQL,
-		o.Limit, o.Offset, o.Filter, o.Order, o.ScopeID,
+		o.Limit, o.Offset, filterToInput(o.Filter), o.Order, o.ScopeID,
 	)
+}
+
+// filterToInput wraps the operator-supplied raw HTTPQL string into the
+// HTTPQLInput input-object expected by Caido 0.56+ GraphQL schema. The
+// public SDK API keeps `*string` for backward compatibility; the wrapping
+// is done at the call boundary.
+func filterToInput(raw *string) *scalars.HTTPQLInput {
+	if raw == nil || *raw == "" {
+		return nil
+	}
+	return &scalars.HTTPQLInput{Code: *raw}
 }
 
 // ListRequestsByOffsetOptions configures the offset-based List query.

@@ -5,7 +5,7 @@ query ListInterceptEntries(
   $last: Int
   $after: String
   $before: String
-  $filter: HTTPQL
+  $filter: HTTPQLInput
   $order: InterceptEntryOrderInput
   $scopeId: ID
 ) {
@@ -136,7 +136,7 @@ mutation SetInterceptOptions($input: InterceptOptionsInput!) {
   }
 }
 
-mutation DeleteInterceptEntries($filter: HTTPQL, $scopeId: ID) {
+mutation DeleteInterceptEntries($filter: HTTPQLInput, $scopeId: ID) {
   deleteInterceptEntries(filter: $filter, scopeId: $scopeId) {
     task {
       id
