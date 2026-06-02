@@ -1,0 +1,100 @@
+# Streams - read WebSocket (and SSE) traffic exposed by the Streams tab.
+#
+# The schema models a "stream" as a connection (WS or SSE) and exposes its
+# frames via streamWsMessages. Frame content lives on StreamWsMessage.head
+# (a StreamWsMessageEdit): direction, format, length and the raw Blob body.
+
+query ListStreams(
+  $first: Int
+  $last: Int
+  $after: String
+  $before: String
+  $protocol: StreamProtocol!
+  $order: StreamOrderInput
+  $scopeId: ID
+) {
+  streams(
+    first: $first
+    last: $last
+    after: $after
+    before: $before
+    protocol: $protocol
+    order: $order
+    scopeId: $scopeId
+  ) {
+    edges {
+      cursor
+      node {
+        id
+        host
+        port
+        path
+        isTls
+        direction
+        source
+        protocol
+        createdAt
+      }
+    }
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+  }
+}
+
+query GetStream($id: ID!) {
+  stream(id: $id) {
+    id
+    host
+    port
+    path
+    isTls
+    direction
+    source
+    protocol
+    createdAt
+  }
+}
+
+query ListStreamWsMessages(
+  $streamId: ID!
+  $first: Int
+  $last: Int
+  $after: String
+  $before: String
+  $order: StreamWsMessageOrderInput
+) {
+  streamWsMessages(
+    streamId: $streamId
+    first: $first
+    last: $last
+    after: $after
+    before: $before
+    order: $order
+  ) {
+    edges {
+      cursor
+      node {
+        id
+        head {
+          id
+          direction
+          format
+          length
+          raw
+          alteration
+          createdAt
+        }
+      }
+    }
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+  }
+}

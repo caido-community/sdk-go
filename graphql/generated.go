@@ -5521,6 +5521,54 @@ func (v *GetSitemapEntrySitemapEntry) GetParentId() *string { return v.ParentId 
 // GetHasDescendants returns GetSitemapEntrySitemapEntry.HasDescendants, and is useful for accessing the field via an interface.
 func (v *GetSitemapEntrySitemapEntry) GetHasDescendants() bool { return v.HasDescendants }
 
+// GetStreamResponse is returned by GetStream on success.
+type GetStreamResponse struct {
+	Stream *GetStreamStream `json:"stream"`
+}
+
+// GetStream returns GetStreamResponse.Stream, and is useful for accessing the field via an interface.
+func (v *GetStreamResponse) GetStream() *GetStreamStream { return v.Stream }
+
+// GetStreamStream includes the requested fields of the GraphQL type Stream.
+type GetStreamStream struct {
+	Id        string          `json:"id"`
+	Host      string          `json:"host"`
+	Port      int             `json:"port"`
+	Path      string          `json:"path"`
+	IsTls     bool            `json:"isTls"`
+	Direction StreamDirection `json:"direction"`
+	Source    Source          `json:"source"`
+	Protocol  StreamProtocol  `json:"protocol"`
+	CreatedAt int64           `json:"createdAt"`
+}
+
+// GetId returns GetStreamStream.Id, and is useful for accessing the field via an interface.
+func (v *GetStreamStream) GetId() string { return v.Id }
+
+// GetHost returns GetStreamStream.Host, and is useful for accessing the field via an interface.
+func (v *GetStreamStream) GetHost() string { return v.Host }
+
+// GetPort returns GetStreamStream.Port, and is useful for accessing the field via an interface.
+func (v *GetStreamStream) GetPort() int { return v.Port }
+
+// GetPath returns GetStreamStream.Path, and is useful for accessing the field via an interface.
+func (v *GetStreamStream) GetPath() string { return v.Path }
+
+// GetIsTls returns GetStreamStream.IsTls, and is useful for accessing the field via an interface.
+func (v *GetStreamStream) GetIsTls() bool { return v.IsTls }
+
+// GetDirection returns GetStreamStream.Direction, and is useful for accessing the field via an interface.
+func (v *GetStreamStream) GetDirection() StreamDirection { return v.Direction }
+
+// GetSource returns GetStreamStream.Source, and is useful for accessing the field via an interface.
+func (v *GetStreamStream) GetSource() Source { return v.Source }
+
+// GetProtocol returns GetStreamStream.Protocol, and is useful for accessing the field via an interface.
+func (v *GetStreamStream) GetProtocol() StreamProtocol { return v.Protocol }
+
+// GetCreatedAt returns GetStreamStream.CreatedAt, and is useful for accessing the field via an interface.
+func (v *GetStreamStream) GetCreatedAt() int64 { return v.CreatedAt }
+
 // GetTamperRuleResponse is returned by GetTamperRule on success.
 type GetTamperRuleResponse struct {
 	TamperRule *GetTamperRuleTamperRule `json:"tamperRule"`
@@ -8768,6 +8816,274 @@ func (v *ListSitemapRootEntriesSitemapRootEntriesSitemapEntryConnectionEdgesSite
 func (v *ListSitemapRootEntriesSitemapRootEntriesSitemapEntryConnectionEdgesSitemapEntryEdgeNodeSitemapEntry) GetHasDescendants() bool {
 	return v.HasDescendants
 }
+
+// ListStreamWsMessagesResponse is returned by ListStreamWsMessages on success.
+type ListStreamWsMessagesResponse struct {
+	StreamWsMessages ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnection `json:"streamWsMessages"`
+}
+
+// GetStreamWsMessages returns ListStreamWsMessagesResponse.StreamWsMessages, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesResponse) GetStreamWsMessages() ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnection {
+	return v.StreamWsMessages
+}
+
+// ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnection includes the requested fields of the GraphQL type StreamWsMessageConnection.
+type ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnection struct {
+	// A list of edges.
+	Edges []ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdge `json:"edges"`
+	// Information to aid in pagination.
+	PageInfo ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionPageInfo `json:"pageInfo"`
+}
+
+// GetEdges returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnection.Edges, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnection) GetEdges() []ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdge {
+	return v.Edges
+}
+
+// GetPageInfo returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnection.PageInfo, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnection) GetPageInfo() ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionPageInfo {
+	return v.PageInfo
+}
+
+// ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdge includes the requested fields of the GraphQL type StreamWsMessageEdge.
+// The GraphQL type's documentation follows.
+//
+// An edge in a connection.
+type ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdge struct {
+	// A cursor for use in pagination
+	Cursor string `json:"cursor"`
+	// The item at the end of the edge
+	Node ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessage `json:"node"`
+}
+
+// GetCursor returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdge.Cursor, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdge) GetCursor() string {
+	return v.Cursor
+}
+
+// GetNode returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdge.Node, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdge) GetNode() ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessage {
+	return v.Node
+}
+
+// ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessage includes the requested fields of the GraphQL type StreamWsMessage.
+type ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessage struct {
+	Id   string                                                                                                                          `json:"id"`
+	Head ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit `json:"head"`
+}
+
+// GetId returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessage.Id, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessage) GetId() string {
+	return v.Id
+}
+
+// GetHead returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessage.Head, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessage) GetHead() ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit {
+	return v.Head
+}
+
+// ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit includes the requested fields of the GraphQL type StreamWsMessageEdit.
+type ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit struct {
+	Id         string                 `json:"id"`
+	Direction  StreamMessageDirection `json:"direction"`
+	Format     StreamWsMessageFormat  `json:"format"`
+	Length     int                    `json:"length"`
+	Raw        string                 `json:"raw"`
+	Alteration Alteration             `json:"alteration"`
+	CreatedAt  int64                  `json:"createdAt"`
+}
+
+// GetId returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit.Id, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit) GetId() string {
+	return v.Id
+}
+
+// GetDirection returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit.Direction, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit) GetDirection() StreamMessageDirection {
+	return v.Direction
+}
+
+// GetFormat returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit.Format, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit) GetFormat() StreamWsMessageFormat {
+	return v.Format
+}
+
+// GetLength returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit.Length, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit) GetLength() int {
+	return v.Length
+}
+
+// GetRaw returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit.Raw, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit) GetRaw() string {
+	return v.Raw
+}
+
+// GetAlteration returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit.Alteration, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit) GetAlteration() Alteration {
+	return v.Alteration
+}
+
+// GetCreatedAt returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit.CreatedAt, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionEdgesStreamWsMessageEdgeNodeStreamWsMessageHeadStreamWsMessageEdit) GetCreatedAt() int64 {
+	return v.CreatedAt
+}
+
+// ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionPageInfo includes the requested fields of the GraphQL type PageInfo.
+// The GraphQL type's documentation follows.
+//
+// Information about pagination in a connection
+type ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionPageInfo struct {
+	// When paginating forwards, are there more items?
+	HasNextPage bool `json:"hasNextPage"`
+	// When paginating backwards, are there more items?
+	HasPreviousPage bool `json:"hasPreviousPage"`
+	// When paginating backwards, the cursor to continue.
+	StartCursor *string `json:"startCursor"`
+	// When paginating forwards, the cursor to continue.
+	EndCursor *string `json:"endCursor"`
+}
+
+// GetHasNextPage returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionPageInfo.HasNextPage, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionPageInfo) GetHasNextPage() bool {
+	return v.HasNextPage
+}
+
+// GetHasPreviousPage returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionPageInfo.HasPreviousPage, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionPageInfo) GetHasPreviousPage() bool {
+	return v.HasPreviousPage
+}
+
+// GetStartCursor returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionPageInfo.StartCursor, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionPageInfo) GetStartCursor() *string {
+	return v.StartCursor
+}
+
+// GetEndCursor returns ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionPageInfo.EndCursor, and is useful for accessing the field via an interface.
+func (v *ListStreamWsMessagesStreamWsMessagesStreamWsMessageConnectionPageInfo) GetEndCursor() *string {
+	return v.EndCursor
+}
+
+// ListStreamsResponse is returned by ListStreams on success.
+type ListStreamsResponse struct {
+	Streams ListStreamsStreamsStreamConnection `json:"streams"`
+}
+
+// GetStreams returns ListStreamsResponse.Streams, and is useful for accessing the field via an interface.
+func (v *ListStreamsResponse) GetStreams() ListStreamsStreamsStreamConnection { return v.Streams }
+
+// ListStreamsStreamsStreamConnection includes the requested fields of the GraphQL type StreamConnection.
+type ListStreamsStreamsStreamConnection struct {
+	// A list of edges.
+	Edges []ListStreamsStreamsStreamConnectionEdgesStreamEdge `json:"edges"`
+	// Information to aid in pagination.
+	PageInfo ListStreamsStreamsStreamConnectionPageInfo `json:"pageInfo"`
+}
+
+// GetEdges returns ListStreamsStreamsStreamConnection.Edges, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnection) GetEdges() []ListStreamsStreamsStreamConnectionEdgesStreamEdge {
+	return v.Edges
+}
+
+// GetPageInfo returns ListStreamsStreamsStreamConnection.PageInfo, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnection) GetPageInfo() ListStreamsStreamsStreamConnectionPageInfo {
+	return v.PageInfo
+}
+
+// ListStreamsStreamsStreamConnectionEdgesStreamEdge includes the requested fields of the GraphQL type StreamEdge.
+// The GraphQL type's documentation follows.
+//
+// An edge in a connection.
+type ListStreamsStreamsStreamConnectionEdgesStreamEdge struct {
+	// A cursor for use in pagination
+	Cursor string `json:"cursor"`
+	// The item at the end of the edge
+	Node ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream `json:"node"`
+}
+
+// GetCursor returns ListStreamsStreamsStreamConnectionEdgesStreamEdge.Cursor, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionEdgesStreamEdge) GetCursor() string { return v.Cursor }
+
+// GetNode returns ListStreamsStreamsStreamConnectionEdgesStreamEdge.Node, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionEdgesStreamEdge) GetNode() ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream {
+	return v.Node
+}
+
+// ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream includes the requested fields of the GraphQL type Stream.
+type ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream struct {
+	Id        string          `json:"id"`
+	Host      string          `json:"host"`
+	Port      int             `json:"port"`
+	Path      string          `json:"path"`
+	IsTls     bool            `json:"isTls"`
+	Direction StreamDirection `json:"direction"`
+	Source    Source          `json:"source"`
+	Protocol  StreamProtocol  `json:"protocol"`
+	CreatedAt int64           `json:"createdAt"`
+}
+
+// GetId returns ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream.Id, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream) GetId() string { return v.Id }
+
+// GetHost returns ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream.Host, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream) GetHost() string { return v.Host }
+
+// GetPort returns ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream.Port, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream) GetPort() int { return v.Port }
+
+// GetPath returns ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream.Path, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream) GetPath() string { return v.Path }
+
+// GetIsTls returns ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream.IsTls, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream) GetIsTls() bool { return v.IsTls }
+
+// GetDirection returns ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream.Direction, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream) GetDirection() StreamDirection {
+	return v.Direction
+}
+
+// GetSource returns ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream.Source, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream) GetSource() Source {
+	return v.Source
+}
+
+// GetProtocol returns ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream.Protocol, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream) GetProtocol() StreamProtocol {
+	return v.Protocol
+}
+
+// GetCreatedAt returns ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream.CreatedAt, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionEdgesStreamEdgeNodeStream) GetCreatedAt() int64 {
+	return v.CreatedAt
+}
+
+// ListStreamsStreamsStreamConnectionPageInfo includes the requested fields of the GraphQL type PageInfo.
+// The GraphQL type's documentation follows.
+//
+// Information about pagination in a connection
+type ListStreamsStreamsStreamConnectionPageInfo struct {
+	// When paginating forwards, are there more items?
+	HasNextPage bool `json:"hasNextPage"`
+	// When paginating backwards, are there more items?
+	HasPreviousPage bool `json:"hasPreviousPage"`
+	// When paginating backwards, the cursor to continue.
+	StartCursor *string `json:"startCursor"`
+	// When paginating forwards, the cursor to continue.
+	EndCursor *string `json:"endCursor"`
+}
+
+// GetHasNextPage returns ListStreamsStreamsStreamConnectionPageInfo.HasNextPage, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionPageInfo) GetHasNextPage() bool { return v.HasNextPage }
+
+// GetHasPreviousPage returns ListStreamsStreamsStreamConnectionPageInfo.HasPreviousPage, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionPageInfo) GetHasPreviousPage() bool {
+	return v.HasPreviousPage
+}
+
+// GetStartCursor returns ListStreamsStreamsStreamConnectionPageInfo.StartCursor, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionPageInfo) GetStartCursor() *string { return v.StartCursor }
+
+// GetEndCursor returns ListStreamsStreamsStreamConnectionPageInfo.EndCursor, and is useful for accessing the field via an interface.
+func (v *ListStreamsStreamsStreamConnectionPageInfo) GetEndCursor() *string { return v.EndCursor }
 
 // ListTamperRuleCollectionsResponse is returned by ListTamperRuleCollections on success.
 type ListTamperRuleCollectionsResponse struct {
@@ -17943,12 +18259,104 @@ func (v *StartReplayTaskStartReplayTaskStartReplayTaskPayloadTaskReplayTask) Get
 	return v.Id
 }
 
+type StreamDirection string
+
+const (
+	StreamDirectionBoth   StreamDirection = "BOTH"
+	StreamDirectionClient StreamDirection = "CLIENT"
+	StreamDirectionServer StreamDirection = "SERVER"
+)
+
+var AllStreamDirection = []StreamDirection{
+	StreamDirectionBoth,
+	StreamDirectionClient,
+	StreamDirectionServer,
+}
+
+type StreamMessageDirection string
+
+const (
+	StreamMessageDirectionClient StreamMessageDirection = "CLIENT"
+	StreamMessageDirectionServer StreamMessageDirection = "SERVER"
+)
+
+var AllStreamMessageDirection = []StreamMessageDirection{
+	StreamMessageDirectionClient,
+	StreamMessageDirectionServer,
+}
+
+type StreamOrderBy string
+
+const (
+	StreamOrderById StreamOrderBy = "ID"
+)
+
+var AllStreamOrderBy = []StreamOrderBy{
+	StreamOrderById,
+}
+
+type StreamOrderInput struct {
+	By       StreamOrderBy `json:"by"`
+	Ordering Ordering      `json:"ordering"`
+}
+
+// GetBy returns StreamOrderInput.By, and is useful for accessing the field via an interface.
+func (v *StreamOrderInput) GetBy() StreamOrderBy { return v.By }
+
+// GetOrdering returns StreamOrderInput.Ordering, and is useful for accessing the field via an interface.
+func (v *StreamOrderInput) GetOrdering() Ordering { return v.Ordering }
+
+type StreamProtocol string
+
+const (
+	StreamProtocolSse StreamProtocol = "SSE"
+	StreamProtocolWs  StreamProtocol = "WS"
+)
+
+var AllStreamProtocol = []StreamProtocol{
+	StreamProtocolSse,
+	StreamProtocolWs,
+}
+
 type StreamQLInput struct {
 	Code string `json:"code"`
 }
 
 // GetCode returns StreamQLInput.Code, and is useful for accessing the field via an interface.
 func (v *StreamQLInput) GetCode() string { return v.Code }
+
+type StreamWsMessageFormat string
+
+const (
+	StreamWsMessageFormatBinary StreamWsMessageFormat = "BINARY"
+	StreamWsMessageFormatText   StreamWsMessageFormat = "TEXT"
+)
+
+var AllStreamWsMessageFormat = []StreamWsMessageFormat{
+	StreamWsMessageFormatBinary,
+	StreamWsMessageFormatText,
+}
+
+type StreamWsMessageOrderBy string
+
+const (
+	StreamWsMessageOrderById StreamWsMessageOrderBy = "ID"
+)
+
+var AllStreamWsMessageOrderBy = []StreamWsMessageOrderBy{
+	StreamWsMessageOrderById,
+}
+
+type StreamWsMessageOrderInput struct {
+	By       StreamWsMessageOrderBy `json:"by"`
+	Ordering Ordering               `json:"ordering"`
+}
+
+// GetBy returns StreamWsMessageOrderInput.By, and is useful for accessing the field via an interface.
+func (v *StreamWsMessageOrderInput) GetBy() StreamWsMessageOrderBy { return v.By }
+
+// GetOrdering returns StreamWsMessageOrderInput.Ordering, and is useful for accessing the field via an interface.
+func (v *StreamWsMessageOrderInput) GetOrdering() Ordering { return v.Ordering }
 
 type TamperMatcherFullInput struct {
 	Full bool `json:"full"`
@@ -19936,6 +20344,14 @@ type __GetSitemapEntryInput struct {
 // GetId returns __GetSitemapEntryInput.Id, and is useful for accessing the field via an interface.
 func (v *__GetSitemapEntryInput) GetId() string { return v.Id }
 
+// __GetStreamInput is used internally by genqlient
+type __GetStreamInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __GetStreamInput.Id, and is useful for accessing the field via an interface.
+func (v *__GetStreamInput) GetId() string { return v.Id }
+
 // __GetTamperRuleInput is used internally by genqlient
 type __GetTamperRuleInput struct {
 	Id string `json:"id"`
@@ -20163,6 +20579,66 @@ type __ListSitemapRootEntriesInput struct {
 
 // GetScopeId returns __ListSitemapRootEntriesInput.ScopeId, and is useful for accessing the field via an interface.
 func (v *__ListSitemapRootEntriesInput) GetScopeId() *string { return v.ScopeId }
+
+// __ListStreamWsMessagesInput is used internally by genqlient
+type __ListStreamWsMessagesInput struct {
+	StreamId string                     `json:"streamId"`
+	First    *int                       `json:"first"`
+	Last     *int                       `json:"last"`
+	After    *string                    `json:"after"`
+	Before   *string                    `json:"before"`
+	Order    *StreamWsMessageOrderInput `json:"order"`
+}
+
+// GetStreamId returns __ListStreamWsMessagesInput.StreamId, and is useful for accessing the field via an interface.
+func (v *__ListStreamWsMessagesInput) GetStreamId() string { return v.StreamId }
+
+// GetFirst returns __ListStreamWsMessagesInput.First, and is useful for accessing the field via an interface.
+func (v *__ListStreamWsMessagesInput) GetFirst() *int { return v.First }
+
+// GetLast returns __ListStreamWsMessagesInput.Last, and is useful for accessing the field via an interface.
+func (v *__ListStreamWsMessagesInput) GetLast() *int { return v.Last }
+
+// GetAfter returns __ListStreamWsMessagesInput.After, and is useful for accessing the field via an interface.
+func (v *__ListStreamWsMessagesInput) GetAfter() *string { return v.After }
+
+// GetBefore returns __ListStreamWsMessagesInput.Before, and is useful for accessing the field via an interface.
+func (v *__ListStreamWsMessagesInput) GetBefore() *string { return v.Before }
+
+// GetOrder returns __ListStreamWsMessagesInput.Order, and is useful for accessing the field via an interface.
+func (v *__ListStreamWsMessagesInput) GetOrder() *StreamWsMessageOrderInput { return v.Order }
+
+// __ListStreamsInput is used internally by genqlient
+type __ListStreamsInput struct {
+	First    *int              `json:"first"`
+	Last     *int              `json:"last"`
+	After    *string           `json:"after"`
+	Before   *string           `json:"before"`
+	Protocol StreamProtocol    `json:"protocol"`
+	Order    *StreamOrderInput `json:"order"`
+	ScopeId  *string           `json:"scopeId"`
+}
+
+// GetFirst returns __ListStreamsInput.First, and is useful for accessing the field via an interface.
+func (v *__ListStreamsInput) GetFirst() *int { return v.First }
+
+// GetLast returns __ListStreamsInput.Last, and is useful for accessing the field via an interface.
+func (v *__ListStreamsInput) GetLast() *int { return v.Last }
+
+// GetAfter returns __ListStreamsInput.After, and is useful for accessing the field via an interface.
+func (v *__ListStreamsInput) GetAfter() *string { return v.After }
+
+// GetBefore returns __ListStreamsInput.Before, and is useful for accessing the field via an interface.
+func (v *__ListStreamsInput) GetBefore() *string { return v.Before }
+
+// GetProtocol returns __ListStreamsInput.Protocol, and is useful for accessing the field via an interface.
+func (v *__ListStreamsInput) GetProtocol() StreamProtocol { return v.Protocol }
+
+// GetOrder returns __ListStreamsInput.Order, and is useful for accessing the field via an interface.
+func (v *__ListStreamsInput) GetOrder() *StreamOrderInput { return v.Order }
+
+// GetScopeId returns __ListStreamsInput.ScopeId, and is useful for accessing the field via an interface.
+func (v *__ListStreamsInput) GetScopeId() *string { return v.ScopeId }
 
 // __LocalizeWorkflowInput is used internally by genqlient
 type __LocalizeWorkflowInput struct {
@@ -22562,6 +23038,48 @@ func GetSitemapEntry(
 	return data_, err_
 }
 
+// The query executed by GetStream.
+const GetStream_Operation = `
+query GetStream ($id: ID!) {
+	stream(id: $id) {
+		id
+		host
+		port
+		path
+		isTls
+		direction
+		source
+		protocol
+		createdAt
+	}
+}
+`
+
+func GetStream(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *GetStreamResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetStream",
+		Query:  GetStream_Operation,
+		Variables: &__GetStreamInput{
+			Id: id,
+		},
+	}
+
+	data_ = &GetStreamResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by GetTamperRule.
 const GetTamperRule_Operation = `
 query GetTamperRule ($id: ID!) {
@@ -23597,6 +24115,135 @@ func ListSitemapRootEntries(
 	}
 
 	data_ = &ListSitemapRootEntriesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by ListStreamWsMessages.
+const ListStreamWsMessages_Operation = `
+query ListStreamWsMessages ($streamId: ID!, $first: Int, $last: Int, $after: String, $before: String, $order: StreamWsMessageOrderInput) {
+	streamWsMessages(streamId: $streamId, first: $first, last: $last, after: $after, before: $before, order: $order) {
+		edges {
+			cursor
+			node {
+				id
+				head {
+					id
+					direction
+					format
+					length
+					raw
+					alteration
+					createdAt
+				}
+			}
+		}
+		pageInfo {
+			hasNextPage
+			hasPreviousPage
+			startCursor
+			endCursor
+		}
+	}
+}
+`
+
+func ListStreamWsMessages(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	streamId string,
+	first *int,
+	last *int,
+	after *string,
+	before *string,
+	order *StreamWsMessageOrderInput,
+) (data_ *ListStreamWsMessagesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "ListStreamWsMessages",
+		Query:  ListStreamWsMessages_Operation,
+		Variables: &__ListStreamWsMessagesInput{
+			StreamId: streamId,
+			First:    first,
+			Last:     last,
+			After:    after,
+			Before:   before,
+			Order:    order,
+		},
+	}
+
+	data_ = &ListStreamWsMessagesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by ListStreams.
+const ListStreams_Operation = `
+query ListStreams ($first: Int, $last: Int, $after: String, $before: String, $protocol: StreamProtocol!, $order: StreamOrderInput, $scopeId: ID) {
+	streams(first: $first, last: $last, after: $after, before: $before, protocol: $protocol, order: $order, scopeId: $scopeId) {
+		edges {
+			cursor
+			node {
+				id
+				host
+				port
+				path
+				isTls
+				direction
+				source
+				protocol
+				createdAt
+			}
+		}
+		pageInfo {
+			hasNextPage
+			hasPreviousPage
+			startCursor
+			endCursor
+		}
+	}
+}
+`
+
+func ListStreams(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	first *int,
+	last *int,
+	after *string,
+	before *string,
+	protocol StreamProtocol,
+	order *StreamOrderInput,
+	scopeId *string,
+) (data_ *ListStreamsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "ListStreams",
+		Query:  ListStreams_Operation,
+		Variables: &__ListStreamsInput{
+			First:    first,
+			Last:     last,
+			After:    after,
+			Before:   before,
+			Protocol: protocol,
+			Order:    order,
+			ScopeId:  scopeId,
+		},
+	}
+
+	data_ = &ListStreamsResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
