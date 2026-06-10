@@ -4,28 +4,36 @@ query GetReplaySession($id: ID!) {
   replaySession(id: $id) {
     id
     name
-    activeEntry {
-      id
-    }
-    collection {
-      id
-      name
-    }
-    entries(first: 100) {
-      edges {
-        node {
-          id
-          raw
-          connection {
-            host
-            port
-            isTLS
+    ... on ReplaySessionHttp {
+      activeEntry {
+        id
+      }
+      collection {
+        id
+        name
+      }
+      settings {
+        connectionClose
+        updateContentLength
+      }
+      entries(first: 100) {
+        edges {
+          node {
+            ... on ReplayEntryHttp {
+              id
+              raw
+              connection {
+                host
+                port
+                isTLS
+              }
+            }
           }
         }
-      }
-      pageInfo {
-        hasNextPage
-        endCursor
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
       }
     }
   }
@@ -48,12 +56,14 @@ query ListReplaySessions(
       node {
         id
         name
-        activeEntry {
-          id
-        }
-        collection {
-          id
-          name
+        ... on ReplaySessionHttp {
+          activeEntry {
+            id
+          }
+          collection {
+            id
+            name
+          }
         }
       }
     }
@@ -65,60 +75,61 @@ query ListReplaySessions(
     }
     count {
       value
-
     }
   }
 }
 
-query GetReplayEntry($id: ID!) {
-  replayEntry(id: $id) {
+query GetReplayEntry($id: ID!, $sessionKind: ReplaySessionKind!) {
+  replayEntry(id: $id, sessionKind: $sessionKind) {
     id
-    raw
     error
     createdAt
-    connection {
-      host
-      port
-      isTLS
-    }
-    settings {
-      placeholders {
-        inputRange {
-          start
-          end
-        }
-        outputRange {
-          start
-          end
-        }
-        preprocessors {
-          options {
-            ... on ReplayPrefixPreprocessor {
-              value
-            }
-            ... on ReplaySuffixPreprocessor {
-              value
+    ... on ReplayEntryHttp {
+      raw
+      connection {
+        host
+        port
+        isTLS
+      }
+      settings {
+        placeholders {
+          inputRange {
+            start
+            end
+          }
+          outputRange {
+            start
+            end
+          }
+          preprocessors {
+            options {
+              ... on ReplayPrefixPreprocessor {
+                value
+              }
+              ... on ReplaySuffixPreprocessor {
+                value
+              }
             }
           }
         }
       }
-    }
-    request {
-      id
-      method
-      host
-      port
-      path
-      query
-      isTls
-      raw
-      createdAt
-      response {
+      request {
         id
-        statusCode
+        method
+        host
+        port
+        path
+        query
+        isTls
         raw
-        roundtripTime
-        length
+        createdAt
+        response {
+          id
+          statusCode
+          raw
+          roundtripTime
+          length
+        }
       }
     }
   }
@@ -155,7 +166,6 @@ query ListReplaySessionCollections(
     }
     count {
       value
-
     }
   }
 }
@@ -165,6 +175,11 @@ mutation CreateReplaySession($input: CreateReplaySessionInput!) {
     session {
       id
       name
+      ... on ReplaySessionHttp {
+        activeEntry {
+          id
+        }
+      }
     }
   }
 }
@@ -215,16 +230,37 @@ mutation MoveReplaySession($id: ID!, $collectionId: ID!) {
     session {
       id
       name
-      collection {
-        id
-        name
+      ... on ReplaySessionHttp {
+        collection {
+          id
+          name
+        }
       }
     }
   }
 }
 
-mutation StartReplayTask($sessionId: ID!, $input: StartReplayTaskInput!) {
-  startReplayTask(sessionId: $sessionId, input: $input) {
+mutation UpdateReplayEntryDraft($id: ID!, $input: UpdateReplayEntryDraftInput!) {
+  updateReplayEntryDraft(id: $id, input: $input) {
+    entry {
+      id
+    }
+  }
+}
+
+mutation UpdateReplaySessionSettings(
+  $id: ID!
+  $input: ReplaySessionSettingsInput!
+) {
+  updateReplaySessionSettings(id: $id, input: $input) {
+    session {
+      id
+    }
+  }
+}
+
+mutation StartReplayTask($sessionId: ID!) {
+  startReplayTask(sessionId: $sessionId) {
     task {
       id
     }

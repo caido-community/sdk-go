@@ -20,6 +20,20 @@ mutation StartAuthenticationFlow {
   }
 }
 
+mutation LoginAsGuest {
+  loginAsGuest {
+    token {
+      accessToken
+      refreshToken
+      expiresAt
+      scopes
+    }
+    error {
+      __typename
+    }
+  }
+}
+
 mutation RefreshAuthenticationToken($refreshToken: Token!) {
   refreshAuthenticationToken(refreshToken: $refreshToken) {
     token {
